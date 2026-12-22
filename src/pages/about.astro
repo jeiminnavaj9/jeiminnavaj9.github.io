@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
+import { experience } from '../data/experience';
 import headshot from '../assets/images/headshot.png';
 ---
 
@@ -17,17 +18,43 @@ import headshot from '../assets/images/headshot.png';
         analytical, programming, and data-driven thinking skills.
       </p>
       <p>
-        After several years of research and teaching at Drexel University, I decided to transition from my Ph.D.
-        program to pursue a full-time career where I can apply my technical expertise and curiosity to real-world
-        problems. I have extensive experience with Python, data analysis, and scientific computation, and I'm passionate
-        about using these skills to draw insights from data and develop solutions that make an impact. My goal is to work
-        in an environment where analytical reasoning, coding, and innovation intersect, whether that's in data science,
-        research analysis, or technology development.
+        After several years of research and teaching at Drexel University, I left my Ph.D. program for industry. I'm
+        now a Machine Learning Engineer at Blinkly, where I build and validate machine learning models that find rare
+        events in noisy data. What I care about most is whether a model can be trusted: testing it on data it hasn't
+        seen, measuring the uncertainty, and finding out why it gets things wrong.
+      </p>
+      <p>
+        I came to this through physics. At Drexel, I analyzed data on 40 million galaxies and used James Webb Space
+        Telescope images to map hidden mass in galaxy clusters. Both meant separating a faint signal from a lot of noise,
+        and that is still at the heart of what I do.
       </p>
       <p>
         Beyond my professional interests, I enjoy exploring the deeper questions of physics and the universe, learning
         new tools for data-driven exploration, and finding creative ways to connect science with everyday understanding.
       </p>
+
+      <section class="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        {
+          experience.map((r) => (
+            <article class="role">
+              <header class="role-head">
+                <h3>{r.title}</h3>
+                <p class="role-meta">
+                  <span class="company">{r.company}</span>
+                  <span class="label">{r.period}</span>
+                </p>
+              </header>
+              <p class="role-summary">{r.summary}</p>
+              <ul>
+                {r.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </section>
     </div>
 
     <aside class="side">
@@ -42,6 +69,10 @@ import headshot from '../assets/images/headshot.png';
       </figure>
 
       <dl class="facts">
+        <div>
+          <dt class="label">Currently</dt>
+          <dd>Machine Learning Engineer, Blinkly</dd>
+        </div>
         <div>
           <dt class="label">Location</dt>
           <dd>{site.location}</dd>
@@ -78,6 +109,66 @@ import headshot from '../assets/images/headshot.png';
   .intro {
     font-size: 1.3em;
     line-height: 1.5;
+  }
+
+  .experience {
+    margin-top: clamp(3.5rem, 8vw, 5rem);
+  }
+
+  .experience h2 {
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .role {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .role h3 {
+    font-size: 1.55rem;
+    margin: 0;
+  }
+
+  .role-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin: 0;
+  }
+
+  .company {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .role-summary {
+    margin: 0.9rem 0 1rem;
+  }
+
+  .role ul {
+    margin: 0;
+    padding-left: 1.1em;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .role li + li {
+    margin-top: 0.45em;
+  }
+
+  .role li::marker {
+    color: var(--ornament);
   }
 
   .side {
