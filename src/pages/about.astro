@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+import { experience } from '../data/experience';
+import headshot from '../assets/images/headshot.png';
+---
+
+<BaseLayout title="About" description="About Jeimin Garibnavajwala — physicist, researcher, and problem solver.">
+  <PageHeader eyebrow="About" title="A physicist who likes hard problems." />
+
+  <div class="container about">
+    <div class="prose text">
+      <p class="intro">
+        I'm Jeimin Garibnavajwala, a physicist by training and a problem solver at heart. My academic journey through
+        physics research, particularly in cosmology and weak gravitational lensing, has equipped me with strong
+        analytical, programming, and data-driven thinking skills.
+      </p>
+      <p>
+        After several years of research and teaching at Drexel University, I left my Ph.D. program for industry. I'm
+        now a Machine Learning Engineer at Blinkly, where I build and validate machine learning models that find rare
+        events in noisy data. What I care about most is whether a model can be trusted: testing it on data it hasn't
+        seen, measuring the uncertainty, and finding out why it gets things wrong.
+      </p>
+      <p>
+        I came to this through physics. At Drexel, I analyzed data on 40 million galaxies and used James Webb Space
+        Telescope images to map hidden mass in galaxy clusters. Both meant separating a faint signal from a lot of noise,
+        and that is still at the heart of what I do.
+      </p>
+      <p>
+        Beyond my professional interests, I enjoy exploring the deeper questions of physics and the universe, learning
+        new tools for data-driven exploration, and finding creative ways to connect science with everyday understanding.
+      </p>
+
+      <section class="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        {
+          experience.map((r) => (
+            <article class="role">
+              <header class="role-head">
+                <h3>{r.title}</h3>
+                <p class="role-meta">
+                  <span class="company">{r.company}</span>
+                  <span class="label">{r.period}</span>
+                </p>
+              </header>
+              <p class="role-summary">{r.summary}</p>
+              <ul>
+                {r.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </section>
+    </div>
+
+    <aside class="side">
+      <figure class="portrait">
+        <Image
+          src={headshot}
+          alt="Portrait of Jeimin Garibnavajwala"
+          widths={[360, 540, 720]}
+          sizes="(max-width: 860px) 80vw, 360px"
+          loading="eager"
+        />
+      </figure>
+
+      <dl class="facts">
+        <div>
+          <dt class="label">Currently</dt>
+          <dd>Machine Learning Engineer, Blinkly</dd>
+        </div>
+        <div>
+          <dt class="label">Location</dt>
+          <dd>{site.location}</dd>
+        </div>
+        <div>
+          <dt class="label">Background</dt>
+          <dd>M.S. Physics, Drexel University</dd>
+        </div>
+        <div>
+          <dt class="label">Curriculum Vitae</dt>
+          <dd><a href={site.cv} target="_blank" rel="noopener">View my CV ↗</a></dd>
+        </div>
+        <div>
+          <dt class="label">Elsewhere</dt>
+          <dd>
+            <a href={site.social.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            <span class="ornament" aria-hidden="true"> · </span>
+            <a href={site.social.github} target="_blank" rel="noopener">GitHub</a>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: start;
+  }
+
+  .intro {
+    font-size: 1.3em;
+    line-height: 1.5;
+  }
+
+  .experience {
+    margin-top: clamp(3.5rem, 8vw, 5rem);
+  }
+
+  .experience h2 {
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .role {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .role-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .role h3 {
+    font-size: 1.55rem;
+    margin: 0;
+  }
+
+  .role-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin: 0;
+  }
+
+  .company {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .role-summary {
+    margin: 0.9rem 0 1rem;
+  }
+
+  .role ul {
+    margin: 0;
+    padding-left: 1.1em;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .role li + li {
+    margin-top: 0.45em;
+  }
+
+  .role li::marker {
+    color: var(--ornament);
+  }
+
+  .side {
+    position: sticky;
+    top: 110px;
+  }
+
+  .portrait {
+    margin: 0 14px 14px 0;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid var(--ornament);
+    opacity: 0.6;
+    z-index: -1;
+  }
+
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .facts {
+    margin: 3rem 0 0;
+  }
+
+  .facts div {
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts div:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    margin-bottom: 0.3rem;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      position: static;
+      order: -1;
+      max-width: 340px;
+    }
+  }
+</style>
